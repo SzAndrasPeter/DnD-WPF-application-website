@@ -30,4 +30,29 @@ public class Tests
         BaseStats test = new BaseStats("asd",exp,"asd","asd",0,0,10,10,10,10,10,10);
         Assert.That(test.ProfBonus,Is.EqualTo(expectedProfBonus));
     }
+    
+    [TestCase(1,-5)]
+    [TestCase(2,-1)]
+    [TestCase(3,-4)]
+    [TestCase(4,-3)]
+    [TestCase(5,-3)]
+    [TestCase(6,-2)]
+    [TestCase(7,-2)]
+    [TestCase(8,-1)]
+    [TestCase(9,-1)]
+    [TestCase(10,0)]
+    [TestCase(11,0)]
+    [TestCase(12,1)]
+    [TestCase(13,1)]
+    [TestCase(14,2)]
+    [TestCase(15,2)]
+    [TestCase(16,3)]
+    [TestCase(17,3)]
+    [TestCase(18,4)]
+    [TestCase(19,4)]
+    [TestCase(20,5)]
+    public void TestModif(int stat, int expectedModif)
+    {
+        Assert.That(test.getModif(stat));
+    }
 }
