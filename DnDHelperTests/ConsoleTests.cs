@@ -53,7 +53,8 @@ public class Tests
     [TestCase(20,5)]
     public void TestModif(int AS,int expectedModif)
     {
-        Assert.That(BaseStats.getModif(AS),Is.EqualTo(expectedModif));
+        BaseStats test = new BaseStats("asd",0,"asd","asd",0,0,AS,10,10,10,10,10);
+        Assert.That(test.getModif(test.Strength),Is.EqualTo(expectedModif));
     }
     
     [TestCase(12,0,11)]
@@ -64,5 +65,20 @@ public class Tests
     {
         BaseStats test = new BaseStats("asd",experience,"asd","asd",0,0,10,10,consti,10,10,10);
         Assert.That(test.MaxHP,Is.EqualTo(expectedMaxhp));
+    }
+    
+    [TestCase(0,0,"Lawful Good")]
+    [TestCase(0,1,"Lawful Neutral")]
+    [TestCase(0,2,"Lawful Evil")]
+    [TestCase(1,0,"Neutral Good")]
+    [TestCase(1,1,"True Neutral")]
+    [TestCase(1,2,"Neutral Evil")]
+    [TestCase(2,0,"Chaotic Good")]
+    [TestCase(2,1,"Chaotic Neutral")]
+    [TestCase(2,2,"Chaotic Evil")]
+    public void TestgetAlignment(int align1, int align2, string expectedAlignment)
+    {
+        BaseStats test = new BaseStats("asd",0,"asd","asd",align1,align2,10,10,10,10,10,10);
+        Assert.That(test.getAlignment(),Is.EqualTo(expectedAlignment));
     }
 }

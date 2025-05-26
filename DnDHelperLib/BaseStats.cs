@@ -75,7 +75,7 @@ public class BaseStats
         _     => 2
     };
 
-    public static int getModif(int score) => score switch
+    public int getModif(int score) => score switch
     {
         <= 1 => -5,
         <= 3 => -4,
@@ -89,4 +89,9 @@ public class BaseStats
         <= 19 => 4,
         >= 20 => 5,
     };
+
+    public string getAlignment()
+    {
+        return "";
+    }
 }
