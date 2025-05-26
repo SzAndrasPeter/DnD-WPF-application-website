@@ -37,5 +37,42 @@ public class BaseStats
     public int MaxHP { get; set; }
     public int CurrentHP { get; set; }
     
+    public int Level => GetLevelFromExperience(Experience);
+
+    public int ProfBonus => GetProficiencyBonus(Level);
+
+    private int GetLevelFromExperience(int xp) => xp switch
+    {
+        >= 355000 => 20,
+        >= 305000 => 19,
+        >= 265000 => 18,
+        >= 225000 => 17,
+        >= 195000 => 16,
+        >= 165000 => 15,
+        >= 140000 => 14,
+        >= 120000 => 13,
+        >= 100000 => 12,
+        >= 85000  => 11,
+        >= 64000  => 10,
+        >= 48000  => 9,
+        >= 34000  => 8,
+        >= 23000  => 7,
+        >= 14000  => 6,
+        >= 6500   => 5,
+        >= 2700   => 4,
+        >= 900    => 3,
+        >= 300    => 2,
+        _         => 1
+    };
+
+    private int GetProficiencyBonus(int level) => level switch
+    {
+        >= 17 => 6,
+        >= 13 => 5,
+        >= 9  => 4,
+        >= 5  => 3,
+        _     => 2
+    };
+    
     
 }

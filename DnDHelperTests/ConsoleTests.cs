@@ -14,7 +14,7 @@ public class Tests
     public void TestLevel(int exp, int expectedLvl)
     {
         BaseStats test = new BaseStats("asd",exp,"asd","asd",0,0,10,10,10,10,10,10);
-        Assert.That(test.Level(),Is.EqualTo(expectedLvl));
+        Assert.That(test.Level,Is.EqualTo(expectedLvl));
     }
     
     
@@ -28,6 +28,6 @@ public class Tests
     public void TestProf(int exp, int expectedProfBonus)
     {
         BaseStats test = new BaseStats("asd",exp,"asd","asd",0,0,10,10,10,10,10,10);
-        Assert.That(test.ProfBonus(),Is.EqualTo(expectedProfBonus));
+        Assert.That(test.ProfBonus,Is.EqualTo(expectedProfBonus));
     }
 }
