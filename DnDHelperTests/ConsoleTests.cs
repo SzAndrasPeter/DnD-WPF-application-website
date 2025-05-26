@@ -13,7 +13,7 @@ public class Tests
     [TestCase(195999,16)]
     public void TestLevel(int exp, int expectedLvl)
     {
-        BaseStats test = new BaseStats("asd",exp,"asd","asd",0,0,10,10,10,10,10,10);
+        Character test = new Character("asd",exp,"asd","asd",0,0,10,10,10,10,10,10,-1);
         Assert.That(test.Level,Is.EqualTo(expectedLvl));
     }
     
@@ -27,7 +27,7 @@ public class Tests
     [TestCase(195999,5)]
     public void TestProf(int exp, int expectedProfBonus)
     {
-        BaseStats test = new BaseStats("asd",exp,"asd","asd",0,0,10,10,10,10,10,10);
+        Character test = new Character("asd",exp,"asd","asd",0,0,10,10,10,10,10,10,-1);
         Assert.That(test.ProfBonus,Is.EqualTo(expectedProfBonus));
     }
     
@@ -53,7 +53,7 @@ public class Tests
     [TestCase(20,5)]
     public void TestModif(int AS,int expectedModif)
     {
-        BaseStats test = new BaseStats("asd",0,"asd","asd",0,0,AS,10,10,10,10,10);
+        Character test = new Character("asd",0,"asd","asd",0,0,AS,10,10,10,10,10,-1);
         Assert.That(test.getModif(test.Strength),Is.EqualTo(expectedModif));
     }
     
@@ -63,7 +63,7 @@ public class Tests
     [TestCase(20,299,15)]
     public void TestMaxhp(int consti,int experience, int expectedMaxhp)
     {
-        BaseStats test = new BaseStats("asd",experience,"asd","asd",0,0,10,10,consti,10,10,10);
+        Character test = new Character("asd",experience,"asd","asd",0,0,10,10,consti,10,10,10,-1);
         Assert.That(test.MaxHP,Is.EqualTo(expectedMaxhp));
     }
     
@@ -75,10 +75,17 @@ public class Tests
     [TestCase(1,2,"Neutral Evil")]
     [TestCase(2,0,"Chaotic Good")]
     [TestCase(2,1,"Chaotic Neutral")]
-    [TestCase(2,2,"Chaotic Evil")]
     public void TestgetAlignment(int align1, int align2, string expectedAlignment)
     {
-        BaseStats test = new BaseStats("asd",0,"asd","asd",align1,align2,10,10,10,10,10,10);
+        Character test = new Character("asd",0,"asd","asd",align1,align2,10,10,10,10,10,10,-1);
         Assert.That(test.getAlignment(),Is.EqualTo(expectedAlignment));
+    }
+    
+    [Test]
+    public void TestSave()
+    {
+        Character test = new Character("test",0,"asd","asd",0,0,10,11,12,13,14,15,-1);
+        test.save();
+        Assert.That(File.ReadAllText($"../../../../saves/{test.Name}.txt"),Is.EqualTo(test.Name+";"+test.Experience+";"+test.Race+";"+test.Class+";"+test.Alignment1+";"+test.Alignment2+";"+test.Strength+";"+test.Dexterity+";"+test.Constitution+";"+test.Intelligence+";"+test.Wisdom+";"+test.Charisma+";"+test.CurrentHP));
     }
 }

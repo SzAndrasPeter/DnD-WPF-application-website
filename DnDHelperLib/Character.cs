@@ -1,8 +1,8 @@
 ﻿namespace DnDHelperLib;
 
-public class BaseStats
+public class Character
 {
-    public BaseStats(string name, int experience, string race, string _class, int alignment1, int alignment2, int strength, int dexterity, int constitution, int intelligence, int wisdom, int charisma)
+    public Character(string name, int experience, string race, string _class, int alignment1, int alignment2, int strength, int dexterity, int constitution, int intelligence, int wisdom, int charisma, int currHP)
     {
         Name = name;
         Experience = experience;
@@ -16,6 +16,10 @@ public class BaseStats
         Intelligence = intelligence;
         Wisdom = wisdom;
         Charisma = charisma;
+        if (currHP!=-1)
+        {
+            CurrentHP = currHP;
+        }
     }
 
     public string Name { get; set; }
@@ -104,4 +108,11 @@ public class BaseStats
         return $"{align1Options[Alignment1]} {align2Options[Alignment2]}";
     }
 
+    public void save()
+    {
+        using (var writer = new StreamWriter($"../../../../saves/{Name}.txt"))
+        {
+            writer.Write(Name+";"+Experience+";"+Race+";"+Class+";"+Alignment1+";"+Alignment2+";"+Strength+";"+Dexterity+";"+Constitution+";"+Intelligence+";"+Wisdom+";"+Charisma+";"+CurrentHP);
+        }
+    }
 }
