@@ -32,7 +32,7 @@ public class Tests
     }
     
     [TestCase(1,-5)]
-    [TestCase(2,-1)]
+    [TestCase(2,-4)]
     [TestCase(3,-4)]
     [TestCase(4,-3)]
     [TestCase(5,-3)]
@@ -51,9 +51,8 @@ public class Tests
     [TestCase(18,4)]
     [TestCase(19,4)]
     [TestCase(20,5)]
-    public void TestModif(int Dex, int expectedModif)
+    public void TestModif(int AS,int expectedModif)
     {
-        BaseStats test = new BaseStats("asd",0,"asd","asd",0,0,10,Dex,10,10,10,10);
-        Assert.That(test.getModif(test.Dexterity));
+        Assert.That(BaseStats.getModif(AS),Is.EqualTo(expectedModif));
     }
 }

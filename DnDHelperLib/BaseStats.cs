@@ -73,6 +73,19 @@ public class BaseStats
         >= 5  => 3,
         _     => 2
     };
-    
-    
+
+    public static int getModif(int score) => score switch
+    {
+        <= 1 => -5,
+        <= 3 => -4,
+        <= 5 => -3,
+        <= 7 => -2,
+        <= 9 => -1,
+        <= 11 => 0,
+        <= 13 => 1,
+        <= 15 => 2,
+        <= 17 => 3,
+        <= 19 => 4,
+        >= 20 => 5,
+    };
 }
