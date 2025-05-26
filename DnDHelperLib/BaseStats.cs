@@ -92,6 +92,16 @@ public class BaseStats
 
     public string getAlignment()
     {
-        return "";
+        string[] align1Options = { "Lawful", "Neutral", "Chaotic" };
+        string[] align2Options = { "Good", "Neutral", "Evil" };
+
+        if (Alignment1 < 0 || Alignment1 > 2 || Alignment2 < 0 || Alignment2 > 2)
+            return "Unknown Alignment";
+
+        if (Alignment1 == 1 && Alignment2 == 1)
+            return "True Neutral";
+
+        return $"{align1Options[Alignment1]} {align2Options[Alignment2]}";
     }
+
 }
