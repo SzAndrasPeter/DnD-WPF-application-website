@@ -51,8 +51,9 @@ public class Tests
     [TestCase(18,4)]
     [TestCase(19,4)]
     [TestCase(20,5)]
-    public void TestModif(int stat, int expectedModif)
+    public void TestModif(int Dex, int expectedModif)
     {
-        Assert.That(test.getModif(stat));
+        BaseStats test = new BaseStats("asd",0,"asd","asd",0,0,10,Dex,10,10,10,10);
+        Assert.That(test.getModif(test.Dexterity));
     }
 }
