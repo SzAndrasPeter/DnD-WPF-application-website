@@ -33,14 +33,15 @@ public class BaseStats
     public int Intelligence { get; set; }
     public int Wisdom { get; set; }
     public int Charisma { get; set; }
-    
-    public int MaxHP { get; set; }
+
+    public int MaxHP => GetMaxHP();
     public int CurrentHP { get; set; }
     
     public int Level => GetLevelFromExperience(Experience);
 
     public int ProfBonus => GetProficiencyBonus(Level);
 
+    private int GetMaxHP() => 10 + getModif(Constitution) + ((Level - 1) * 5);
     private int GetLevelFromExperience(int xp) => xp switch
     {
         >= 355000 => 20,

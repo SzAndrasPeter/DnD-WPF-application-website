@@ -55,4 +55,14 @@ public class Tests
     {
         Assert.That(BaseStats.getModif(AS),Is.EqualTo(expectedModif));
     }
+    
+    [TestCase(12,0,11)]
+    [TestCase(16,301,18)]
+    [TestCase(9,999,19)]
+    [TestCase(20,299,15)]
+    public void TestMaxhp(int consti,int experience, int expectedMaxhp)
+    {
+        BaseStats test = new BaseStats("asd",experience,"asd","asd",0,0,10,10,consti,10,10,10);
+        Assert.That(test.MaxHP,Is.EqualTo(expectedMaxhp));
+    }
 }
