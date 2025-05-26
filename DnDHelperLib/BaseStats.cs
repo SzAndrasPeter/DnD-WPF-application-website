@@ -2,7 +2,7 @@
 
 public class BaseStats
 {
-    public BaseStats(string name, int experience, string race, string _class, int alignment1, int alignment2, int strength, int dexterity, int constitution, int intelligence, int wisdom, int charisma, int maxHp)
+    public BaseStats(string name, int experience, string race, string _class, int alignment1, int alignment2, int strength, int dexterity, int constitution, int intelligence, int wisdom, int charisma)
     {
         Name = name;
         Experience = experience;
@@ -16,9 +16,6 @@ public class BaseStats
         Intelligence = intelligence;
         Wisdom = wisdom;
         Charisma = charisma;
-        MaxHP = maxHp;
-        CurrentHP = maxHp;
-
     }
 
     public string Name { get; set; }
