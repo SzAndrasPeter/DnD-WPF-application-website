@@ -42,7 +42,7 @@ public class WebTests
         {
             Assert.That(button.Displayed, Is.True);
             Assert.That(button.Enabled, Is.True);
-            Assert.That(button.Text, Is.EqualTo("Load Characters!"));
+            Assert.That(button.Text, Is.EqualTo("Load Characters"));
         });
     }
     
