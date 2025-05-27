@@ -72,6 +72,34 @@ namespace DnDHelperWPF
                 progbar.Maximum = getLvlupthreshold(character.Experience);
                 xptext.Text = $"{character.Experience}/{getLvlupthreshold(character.Experience)}";
                 level.Text = $"LVL: {character.Level}";
+                if (character.Level > templvl && character.Strength < 20 && character.Dexterity < 20 && character.Constitution < 20 && character.Intelligence < 20 && character.Wisdom < 20 && character.Charisma < 20)
+                {
+                    for (int i = 0; i < 2; i++) // Always show two popups per level-up
+                    {
+                        var statDialog = new StatIncreaseDialog(character);
+                        if (statDialog.ShowDialog() == true)
+                        {
+                            string selectedStat = statDialog.SelectedStat;
+                            switch (selectedStat)
+                            {
+                                case "Strength": character.Strength++; break;
+                                case "Dexterity": character.Dexterity++; break;
+                                case "Constitution": character.Constitution++; break;
+                                case "Intelligence": character.Intelligence++; break;
+                                case "Wisdom": character.Wisdom++; break;
+                                case "Charisma": character.Charisma++; break;
+                            }
+                        }
+                    }
+                }
+                maxHP.Text = $"{character.MaxHP}";
+                str.Text = $"{character.Strength} ({(character.getModif(character.Strength) > 0 ? "+" : "")}{character.getModif(character.Strength)})";
+                dex.Text = $"{character.Dexterity} ({(character.getModif(character.Dexterity) > 0 ? "+" : "")}{character.getModif(character.Dexterity)})";
+                con.Text = $"{character.Constitution} ({(character.getModif(character.Constitution) > 0 ? "+" : "")}{character.getModif(character.Constitution)})";
+                @int.Text = $"{character.Intelligence} ({(character.getModif(character.Intelligence) > 0 ? "+" : "")}{character.getModif(character.Intelligence)})";
+                wis.Text = $"{character.Wisdom} ({(character.getModif(character.Wisdom) > 0 ? "+" : "")}{character.getModif(character.Wisdom)})";
+                cha.Text = $"{character.Charisma} ({(character.getModif(character.Charisma) > 0 ? "+" : "")}{character.getModif(character.Charisma)})";
+                prof.Text = $"Proficiency bonus: +{character.ProfBonus}";
             }
         }
         private void DeleteButton_Click(object sender, RoutedEventArgs e)
@@ -86,7 +114,9 @@ namespace DnDHelperWPF
         }
         private void RollButton_Click(object sender, RoutedEventArgs e)
         {
-
+            var rollDialog = new RollDialog(character);
+            rollDialog.Owner = this;
+            rollDialog.ShowDialog();
         }
         private void SaveButton_Click(object sender, RoutedEventArgs e)
         {

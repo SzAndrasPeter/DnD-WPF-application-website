@@ -45,7 +45,7 @@
                           BorderBrush="#FF444444"
                           FontSize="14"
                           SelectedIndex="0">
-                    <ComboBoxItem Tag="Aarakocra" Content="Aarakocra"/>
+                    <ComboBoxItem Content="Aarakocra"/>
                     <ComboBoxItem Content="Aasimar"/>
                     <ComboBoxItem Content="Bugbear"/>
                     <ComboBoxItem Content="Centaur"/>

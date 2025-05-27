@@ -48,7 +48,7 @@ public class Character
 
     public int ProfBonus => GetProficiencyBonus(Level);
 
-    private int GetMaxHP() => 10 + getModif(Constitution) + ((Level - 1) * 5);
+    private int GetMaxHP() => 10 + getModif(Constitution)*Level + ((Level - 1) * 5);
     private int GetLevelFromExperience(int xp) => xp switch
     {
         >= 355000 => 20,
@@ -149,7 +149,7 @@ public class Character
 
     public int SkillCheck(int statID)
     {
-        int roll = Random.Shared.Next(0, 21);
+        int roll = Random.Shared.Next(1, 21);
 
         switch (statID)
         {
