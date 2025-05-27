@@ -1,7 +1,8 @@
 ﻿<Window x:Class="DnDHelperWPF.CreateCharacterWindow1"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Create Character" 
+        Title="DnD Helper"
+        Icon="https://cdn.imgchest.com/files/yq9c3mka994.png"
         Height="650" Width="350"
         ResizeMode="NoResize"
         WindowStartupLocation="CenterScreen"
@@ -24,45 +25,100 @@
 
                 <Label Foreground="White" FontSize="15">Character name</Label>
                 <TextBox x:Name="CharacterNameInput"
-                        Height="45"
-                        Margin="0,0,0,20"
-                        Background="#FF252525"
-                        Foreground="White"
-                        BorderBrush="#FF444444"
-                        FontSize="14"
-                        VerticalContentAlignment="Center"
-                        Padding="10,0"
+                         Text=""
+                         Height="45"
+                         Margin="0,0,0,20"
+                         Background="#FF252525"
+                         Foreground="White"
+                         BorderBrush="#FF444444"
+                         FontSize="14"
+                         VerticalContentAlignment="Center"
+                         Padding="10,0"
                         
                         />
                 <Label Foreground="White" FontSize="15">Race</Label>
-                <ComboBox Height="40"
+                <ComboBox x:Name="raceSelector"
+                          Height="40"
                           Margin="0,0,0,15"
                           Background="#FF252525"
                           Foreground="Black"
                           BorderBrush="#FF444444"
                           FontSize="14"
                           SelectedIndex="0">
-                    <ComboBoxItem Content="Select Race" IsEnabled="False"/>
-                    <ComboBoxItem Content="Human"/>
-                    <ComboBoxItem Content="Elf"/>
+                    <ComboBoxItem Tag="Aarakocra" Content="Aarakocra"/>
+                    <ComboBoxItem Content="Aasimar"/>
+                    <ComboBoxItem Content="Bugbear"/>
+                    <ComboBoxItem Content="Centaur"/>
+                    <ComboBoxItem Content="Changeling"/>
+                    <ComboBoxItem Content="Dragonborn"/>
                     <ComboBoxItem Content="Dwarf"/>
-                    <ComboBoxItem Content="Orc"/>
+                    <ComboBoxItem Content="Elf"/>
+                    <ComboBoxItem Content="Fairy"/>
+                    <ComboBoxItem Content="Firbolg"/>
+                    <ComboBoxItem Content="Genasi"/>
+                    <ComboBoxItem Content="Githyanki"/>
+                    <ComboBoxItem Content="Githzerai"/>
+                    <ComboBoxItem Content="Gnome"/>
+                    <ComboBoxItem Content="Goblin"/>
+                    <ComboBoxItem Content="Goliath"/>
+                    <ComboBoxItem Content="Grung"/>
+                    <ComboBoxItem Content="Half-Elf"/>
+                    <ComboBoxItem Content="Half-Orc"/>
                     <ComboBoxItem Content="Halfling"/>
+                    <ComboBoxItem Content="Haregon"/>
+                    <ComboBoxItem Content="Hobgoblin"/>
+                    <ComboBoxItem Content="Human"/>
+                    <ComboBoxItem Content="Kalashtar"/>
+                    <ComboBoxItem Content="Kenku"/>
+                    <ComboBoxItem Content="Kobold"/>
+                    <ComboBoxItem Content="Leonin"/>
+                    <ComboBoxItem Content="Lizardfolk"/>
+                    <ComboBoxItem Content="Loxodon"/>
+                    <ComboBoxItem Content="Minotaur"/>
+                    <ComboBoxItem Content="Orc"/>
+                    <ComboBoxItem Content="Owlin"/>
+                    <ComboBoxItem Content="Satyr"/>
+                    <ComboBoxItem Content="Shadar-kai"/>
+                    <ComboBoxItem Content="Shifter"/>
+                    <ComboBoxItem Content="Tabaxi"/>
+                    <ComboBoxItem Content="Tiefling"/>
+                    <ComboBoxItem Content="Tortle"/>
+                    <ComboBoxItem Content="Triton"/>
+                    <ComboBoxItem Content="Vedalken"/>
+                    <ComboBoxItem Content="Warforged"/>
+                    <ComboBoxItem Content="Yuan-ti Pureblood"/>
                 </ComboBox>
                 <Label Foreground="White" FontSize="15">Class</Label>
-                <ComboBox Height="40"
-                          Margin="0,0,0,25"
-                          Background="#FF252525"
-                          Foreground="Black"
-                          BorderBrush="#FF444444"
-                          FontSize="14"
-                          SelectedIndex="0">
-                    <ComboBoxItem Content="Select Class" IsEnabled="False"/>
-                    <ComboBoxItem Content="Warrior"/>
-                    <ComboBoxItem Content="Mage"/>
-                    <ComboBoxItem Content="Rogue"/>
+                <ComboBox  x:Name="classSelector"
+                           Height="40"
+                           Margin="0,0,0,25"
+                           Background="#FF252525"
+                           Foreground="Black"
+                           BorderBrush="#FF444444"
+                           FontSize="14"
+                           SelectedIndex="0">
+                    <ComboBoxItem Content="Artificer"/>
+                    <ComboBoxItem Content="Barbarian"/>
+                    <ComboBoxItem Content="Bard"/>
                     <ComboBoxItem Content="Cleric"/>
+                    <ComboBoxItem Content="Druid"/>
+                    <ComboBoxItem Content="Fighter"/>
+                    <ComboBoxItem Content="Monk"/>
+                    <ComboBoxItem Content="Paladin"/>
                     <ComboBoxItem Content="Ranger"/>
+                    <ComboBoxItem Content="Rogue"/>
+                    <ComboBoxItem Content="Sorcerer"/>
+                    <ComboBoxItem Content="Warlock"/>
+                    <ComboBoxItem Content="Wizard"/>
+                    <ComboBoxItem Content="Captain"/>
+                    <ComboBoxItem Content="Champion"/>
+                    <ComboBoxItem Content="Messenger"/>
+                    <ComboBoxItem Content="Scholar"/>
+                    <ComboBoxItem Content="Treasure Hunter"/>
+                    <ComboBoxItem Content="Warden"/>
+                    <ComboBoxItem Content="Illriger"/>
+                    <ComboBoxItem Content="Blood Hunter"/>
+                    <ComboBoxItem Content="Firemage(iykyk)"/>
                 </ComboBox>
                 <Grid Margin="0,20,0,0">
                     <Grid.ColumnDefinitions>

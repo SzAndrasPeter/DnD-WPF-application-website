@@ -11,6 +11,7 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
+using DnDHelperLib;
 
 namespace DnDHelperWPF
 {
@@ -19,6 +20,7 @@ namespace DnDHelperWPF
     /// </summary>
     public partial class CreateCharacterWindow1 : Window
     {
+        private CharacterCreator cc;
         public CreateCharacterWindow1()
         {
             InitializeComponent();
@@ -26,7 +28,16 @@ namespace DnDHelperWPF
 
         private void Next_Button_Click(object sender, RoutedEventArgs e)
         {
-            CreateCharacterWindow2 characterWindow = new CreateCharacterWindow2();
+            if (CharacterNameInput.Text == "")
+            {
+                MessageBox.Show("Please name your character");
+                return;
+            }
+            cc = new CharacterCreator();
+            cc.SetName(CharacterNameInput.Text);
+            cc.SetRace(raceSelector.Text);
+            cc.SetClass(classSelector.Text);
+            CreateCharacterWindow2 characterWindow = new CreateCharacterWindow2(cc);
             characterWindow.Show();
             this.Close();
         }

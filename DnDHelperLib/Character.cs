@@ -19,9 +19,10 @@ public class Character
         Wisdom = wisdom;
         Charisma = charisma;
         if (currHP==-1)
-        {
             CurrentHP = MaxHP;
-        }
+        else
+            CurrentHP = currHP;
+        
     }
 
     public string Name { get; set; }

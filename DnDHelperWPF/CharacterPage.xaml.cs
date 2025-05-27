@@ -11,23 +11,44 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
+using DnDHelperLib;
 
 namespace DnDHelperWPF
 {
 
     public partial class CharacterPage : Window
     {
-        public CharacterPage()
+        Character character;
+        public CharacterPage(Character Char)
         {
             InitializeComponent();
+            character = Char;
+            name.Text = character.Name;
+            race.Text = character.Race;
+            _class.Text = character.Class;
+            level.Text = $"LVL: {character.Level}";
+            alignment.Text = character.getAlignment();
+            currHP.Text = $"{character.CurrentHP}";
+            maxHP.Text = $"{character.MaxHP}";
+            str.Text = $"{character.Strength} ({(character.getModif(character.Strength) > 0 ? "+" : "")}{character.getModif(character.Strength)})";
+            dex.Text = $"{character.Dexterity} ({(character.getModif(character.Dexterity) > 0 ? "+" : "")}{character.getModif(character.Dexterity)})";
+            con.Text = $"{character.Constitution} ({(character.getModif(character.Constitution) > 0 ? "+" : "")}{character.getModif(character.Constitution)})";
+            @int.Text = $"{character.Intelligence} ({(character.getModif(character.Intelligence) > 0 ? "+" : "")}{character.getModif(character.Intelligence)})";
+            wis.Text = $"{character.Wisdom} ({(character.getModif(character.Wisdom) > 0 ? "+" : "")}{character.getModif(character.Wisdom)})";
+            cha.Text = $"{character.Charisma} ({(character.getModif(character.Charisma) > 0 ? "+" : "")}{character.getModif(character.Charisma)})";
+            prof.Text = $"Proficiency bonus: +{character.ProfBonus}";
+            progbar.Value = character.Experience;
+            progbar.Maximum = getLvlupthreshold(character.Experience);
+            xptext.Text = $"{character.Experience}/{getLvlupthreshold(character.Experience)}";
         }
         private void DamageButton_Click(object sender, RoutedEventArgs e)
         {
             var dialog = new NumberInputDialog("Enter damage amount:");
             if (dialog.ShowDialog() == true)
             {
-                int damage = dialog.EnteredNumber;
+                character.TakeDmg(dialog.EnteredNumber);
             }
+            currHP.Text = $"{character.CurrentHP}";
         }
 
         private void HealButton_Click(object sender, RoutedEventArgs e)
@@ -35,7 +56,8 @@ namespace DnDHelperWPF
             var dialog = new NumberInputDialog("Enter healing amount:");
             if (dialog.ShowDialog() == true)
             {
-                int heal = dialog.EnteredNumber;
+                character.Heal(dialog.EnteredNumber);
+                currHP.Text = $"{character.CurrentHP}";
             }
         }
 
@@ -44,12 +66,17 @@ namespace DnDHelperWPF
             var dialog = new NumberInputDialog("Enter XP to add:");
             if (dialog.ShowDialog() == true)
             {
-                int xp = dialog.EnteredNumber;
+                int templvl = character.Level;
+                character.addExp(dialog.EnteredNumber);
+                progbar.Value = character.Experience;
+                progbar.Maximum = getLvlupthreshold(character.Experience);
+                xptext.Text = $"{character.Experience}/{getLvlupthreshold(character.Experience)}";
+                level.Text = $"LVL: {character.Level}";
             }
         }
         private void DeleteButton_Click(object sender, RoutedEventArgs e)
         {
-
+            character.delete();
         }
         private void MainMenuButton_Click(object sender, RoutedEventArgs e)
         {
@@ -63,8 +90,32 @@ namespace DnDHelperWPF
         }
         private void SaveButton_Click(object sender, RoutedEventArgs e)
         {
-
+            character.save();
         }
+        
+        private int getLvlupthreshold(int xp) => xp switch
+        {
+            >= 355000 => 999999,
+            >= 305000 => 355000,
+            >= 265000 => 305000,
+            >= 225000 => 265000,
+            >= 195000 => 225000,
+            >= 165000 => 195000,
+            >= 140000 => 165000,
+            >= 120000 => 140000,
+            >= 100000 => 120000,
+            >= 85000  => 100000,
+            >= 64000  => 85000,
+            >= 48000  => 64000,
+            >= 34000  => 48000,
+            >= 23000  => 34000,
+            >= 14000  => 23000,
+            >= 6500   => 14000,
+            >= 2700   => 6500,
+            >= 900    => 2700,
+            >= 300    => 900,
+            _         => 300
+        };
     }
 
     public class NumberInputDialog : Window
@@ -107,5 +158,7 @@ namespace DnDHelperWPF
             Content = stack;
         }
     }
+    
+    
 }
 

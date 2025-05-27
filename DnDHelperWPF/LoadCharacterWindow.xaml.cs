@@ -33,8 +33,6 @@ namespace DnDHelperWPF
             {
                 string savePath = "../../../../saves/index.json";
                 List<Character> characters = new List<Character>();
-
-
                 string json = File.ReadAllText(savePath);
                 List<string> lines = JsonSerializer.Deserialize<List<string>>(json) ?? new List<string>();
 
@@ -58,27 +56,29 @@ namespace DnDHelperWPF
 
         private void CharacterButton_Click(object sender, RoutedEventArgs e)
         {
+            string savePath = "../../../../saves/index.json";
+            List<Character> characters = new List<Character>();
+            string json = File.ReadAllText(savePath);
+            List<string> lines = JsonSerializer.Deserialize<List<string>>(json) ?? new List<string>();
+            foreach (string line in lines)
+            {
+                string[] parts = line.Split(';');
+
+
+                Character character = new Character(Name = parts[0], int.Parse(parts[1]), parts[2], parts[3], int.Parse(parts[4]), int.Parse(parts[5]), int.Parse(parts[6]), int.Parse(parts[7]), int.Parse(parts[8]), int.Parse(parts[9]), int.Parse(parts[10]), int.Parse(parts[11]), int.Parse(parts[12]));
+
+                characters.Add(character);
+            }
+            
             var button = (Button)sender;
-            var character = (Character)button.Tag;
+            string name = (string)button.Content;
 
             // Here you would pass the loaded character to your main window
             // For example:
-            // var mainWindow = new MainWindow(character);
-            // mainWindow.Show();
-            // this.Close();
+            CharacterPage CP = new CharacterPage(characters.FirstOrDefault(x => x.Name == name));
+            CP.Show();
+            this.Close();
 
-            MessageBox.Show($"Loaded character: {character.Name}\nClass: {character.Class}\nLevel: {CalculateLevel(character.Experience)}");
-        }
-
-        private int CalculateLevel(int experience)
-        {
-            // Implement your level calculation logic here
-            // This is just a placeholder example
-            if (experience < 300) return 1;
-            if (experience < 900) return 2;
-            if (experience < 2700) return 3;
-            // Continue with your level thresholds...
-            return 1;
         }
 
         private void BackButton_Click(object sender, RoutedEventArgs e)

@@ -1,7 +1,8 @@
 ﻿<Window x:Class="DnDHelperWPF.CreateCharacterWindow2"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Select Alignment" 
+        Title="DnD Helper"
+        Icon="https://cdn.imgchest.com/files/yq9c3mka994.png"
         Height="650" Width="350"
         ResizeMode="NoResize"
         WindowStartupLocation="CenterScreen"
@@ -34,50 +35,17 @@
                         <ColumnDefinition Width="*"/>
                     </Grid.ColumnDefinitions>
 
-                    <Button Content="Lawful Good" 
-                            Grid.Row="0" Grid.Column="0"
-                            Margin="3" Height="60"
-                            Click="AlignmentButton_Click"/>
+                    <Button Content="Lawful Good" Grid.Row="0" Grid.Column="0" Tag="0,0" Margin="3" Height="60" Click="AlignmentButton_Click"/>
+                    <Button Content="Neutral Good" Grid.Row="0" Grid.Column="1" Tag="1,0" Margin="3" Height="60" Click="AlignmentButton_Click"/>
+                    <Button Content="Chaotic Good" Grid.Row="0" Grid.Column="2" Tag="2,0" Margin="3" Height="60" Click="AlignmentButton_Click"/>
 
-                    <Button Content="Neutral Good" 
-                            Grid.Row="0" Grid.Column="1"
-                            Margin="3" Height="60"
-                            Click="AlignmentButton_Click"/>
+                    <Button Content="Lawful Neutral" Grid.Row="1" Grid.Column="0" Tag="0,1" Margin="3" Height="60" Click="AlignmentButton_Click"/>
+                    <Button Content="True Neutral" Grid.Row="1" Grid.Column="1" Tag="1,1" Margin="3" Height="60" Click="AlignmentButton_Click"/>
+                    <Button Content="Chaotic Neutral" Grid.Row="1" Grid.Column="2" Tag="2,1" Margin="3" Height="60" Click="AlignmentButton_Click"/>
 
-                    <Button Content="Chaotic Good" 
-                            Grid.Row="0" Grid.Column="2"
-                            Margin="3" Height="60"
-                            Click="AlignmentButton_Click"/>
-
-                    <Button Content="Lawful Neutral" 
-                            Grid.Row="1" Grid.Column="0"
-                            Margin="3" Height="60"
-                            Click="AlignmentButton_Click"/>
-
-                    <Button Content="True Neutral" 
-                            Grid.Row="1" Grid.Column="1"
-                            Margin="3" Height="60"
-                            Click="AlignmentButton_Click"/>
-
-                    <Button Content="Chaotic Neutral" 
-                            Grid.Row="1" Grid.Column="2"
-                            Margin="3" Height="60"
-                            Click="AlignmentButton_Click"/>
-
-                    <Button Content="Lawful Evil" 
-                            Grid.Row="2" Grid.Column="0"
-                            Margin="3" Height="60"
-                            Click="AlignmentButton_Click"/>
-
-                    <Button Content="Neutral Evil" 
-                            Grid.Row="2" Grid.Column="1"
-                            Margin="3" Height="60"
-                            Click="AlignmentButton_Click"/>
-
-                    <Button Content="Chaotic Evil" 
-                            Grid.Row="2" Grid.Column="2"
-                            Margin="3" Height="60"
-                            Click="AlignmentButton_Click"/>
+                    <Button Content="Lawful Evil" Grid.Row="2" Grid.Column="0" Tag="0,2" Margin="3" Height="60" Click="AlignmentButton_Click"/>
+                    <Button Content="Neutral Evil" Grid.Row="2" Grid.Column="1" Tag="1,2" Margin="3" Height="60" Click="AlignmentButton_Click"/>
+                    <Button Content="Chaotic Evil" Grid.Row="2" Grid.Column="2" Tag="2,2" Margin="3" Height="60" Click="AlignmentButton_Click"/>
                 </Grid>
 
                 <Button Content="BACK"

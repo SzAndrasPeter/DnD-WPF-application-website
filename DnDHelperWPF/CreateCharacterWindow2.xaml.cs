@@ -11,20 +11,35 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
+using DnDHelperLib;
 
 namespace DnDHelperWPF
 {
 
     public partial class CreateCharacterWindow2 : Window
     {
-        public CreateCharacterWindow2()
+        CharacterCreator cc = new CharacterCreator();
+        public CreateCharacterWindow2(CharacterCreator kaka)
         {
             InitializeComponent();
+            cc.SetClass(kaka.Class);
+            cc.SetName(kaka.Name);
+            cc.SetRace(kaka.Race);
         }
 
         private void AlignmentButton_Click(object sender, RoutedEventArgs e)
         {
-            CreateCharacterWindow3 characterWindow = new CreateCharacterWindow3();
+            if (sender is Button button && button.Tag is string tag)
+            {
+                string[] parts = tag.Split(',');
+                if (parts.Length == 2 &&
+                    int.TryParse(parts[0], out int alignment1) &&
+                    int.TryParse(parts[1], out int alignment2))
+                {
+                    cc.SetAlignment(alignment1, alignment2);
+                }
+            }
+            CreateCharacterWindow3 characterWindow = new CreateCharacterWindow3(cc);
             characterWindow.Show();
             this.Close();
         }
