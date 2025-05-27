@@ -145,4 +145,44 @@ public class Character
     {
         Experience += exp;
     }
+
+    public int SkillCheck(int statID)
+    {
+        int roll = Random.Shared.Next(0, 21);
+
+        switch (statID)
+        {
+            case 0:
+                return roll + getModif(Strength);
+            case 1:
+                return roll + getModif(Dexterity);
+            case 2:
+                return roll + getModif(Constitution);
+            case 3:
+                return roll + getModif(Intelligence);
+            case 4:
+                return roll + getModif(Wisdom);
+            case 5:
+                return roll + getModif(Charisma);
+            default:
+                return roll;
+        }
+    }
+    
+    public void delete()
+    {
+        string savePath = "../../../../saves/index.json";
+
+        string json = File.ReadAllText(savePath);
+        List<string> lines = JsonSerializer.Deserialize<List<string>>(json);
+
+        if (lines == null)
+            return;
+        
+        lines.RemoveAll(line => line.StartsWith(Name + ";"));
+
+        var options = new JsonSerializerOptions { WriteIndented = true };
+        string updatedJson = JsonSerializer.Serialize(lines, options);
+        File.WriteAllText(savePath, updatedJson);
+    }
 }
