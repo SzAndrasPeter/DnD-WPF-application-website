@@ -36,13 +36,52 @@ public class WebTests
     public void ButtonExists()
     {
         _driver.Navigate().GoToUrl(Url);
-        var button = _driver.FindElements(By.Id("submit")).FirstOrDefault();
+        var button = _driver.FindElements(By.Id("Load")).FirstOrDefault();
         Assert.That(button, Is.Not.Null);
         Assert.Multiple(() =>
         {
             Assert.That(button.Displayed, Is.True);
             Assert.That(button.Enabled, Is.True);
-            Assert.That(button.Text, Is.EqualTo("Mehet!"));
+            Assert.That(button.Text, Is.EqualTo("Load Characters!"));
         });
+    }
+    
+    [Test]
+    public void H1Exists()
+    {
+        _driver.Navigate().GoToUrl(Url);
+        var h1 = _driver.FindElements(By.CssSelector("h1#title")).FirstOrDefault();
+        Assert.That(h1, Is.Not.Null);
+        Assert.Multiple(() =>
+        {
+            Assert.That(h1.Displayed, Is.True);
+            Assert.That(h1.Enabled, Is.True);
+            Assert.That(h1.Text, Is.EqualTo("Character Catalog"));
+        });
+    }
+    
+    [Test]
+    public void ClickButtonTest()
+    {
+        _driver.Navigate().GoToUrl(Url);
+        var button = _driver.FindElement(By.Id("Load"));
+        Assert.That(button, Is.Not.Null);
+        Assert.Multiple(() =>
+        {
+            Assert.That(button.Displayed, Is.True);
+            Assert.That(button.Enabled, Is.True);
+        });
+
+        var actions = new Actions(_driver);
+        actions.MoveToElement(button).Click().Perform();
+        
+        var output = _driver.FindElements(By.CssSelector("div.card")).FirstOrDefault();
+        Assert.That(output, Is.Not.Null);
+        Assert.Multiple(() =>
+        {
+            Assert.That(output.Displayed, Is.True);
+            Assert.That(output.Enabled, Is.True);
+        });
+
     }
 }
