@@ -108,4 +108,17 @@ public class Tests
         test.Heal(heal);
         Assert.That(test.CurrentHP,Is.EqualTo(expectedCurrentHP));
     }
+
+    [TestCase(0, 300, 300, 2)]
+    public void TestExpGain(int baseexp, int gainexp, int expectedexp, int expectedLevel)
+    {
+        Character test = new Character("test",baseexp,"asd","asd",0,0,10,10,10,10,10,10,-1);
+        test.addExp(gainexp);
+        Assert.Multiple(() =>
+        {
+            Assert.That(test.Experience, Is.EqualTo(expectedexp));
+            Assert.That(test.Level, Is.EqualTo(expectedLevel));
+        });
+        
+    }
 }

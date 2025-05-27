@@ -125,4 +125,9 @@ public class Character
     {
         CurrentHP=Math.Clamp(CurrentHP+heal,0,MaxHP);
     }
+
+    public void addExp(int exp)
+    {
+        
+    }
 }
