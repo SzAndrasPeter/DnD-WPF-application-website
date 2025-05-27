@@ -122,6 +122,7 @@ public class Tests
             Assert.That(test.Experience, Is.EqualTo(expectedexp));
             Assert.That(test.Level, Is.EqualTo(expectedLevel));
         });
-        
     }
+    
+    
 }
