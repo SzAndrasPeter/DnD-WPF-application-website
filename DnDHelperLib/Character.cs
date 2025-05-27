@@ -16,9 +16,9 @@ public class Character
         Intelligence = intelligence;
         Wisdom = wisdom;
         Charisma = charisma;
-        if (currHP!=-1)
+        if (currHP==-1)
         {
-            CurrentHP = currHP;
+            CurrentHP = MaxHP;
         }
     }
 
@@ -114,5 +114,15 @@ public class Character
         {
             writer.Write(Name+";"+Experience+";"+Race+";"+Class+";"+Alignment1+";"+Alignment2+";"+Strength+";"+Dexterity+";"+Constitution+";"+Intelligence+";"+Wisdom+";"+Charisma+";"+CurrentHP);
         }
+    }
+
+    public void TakeDmg(int dmg)
+    {
+        
+    }
+
+    public void Heal(int heal)
+    {
+        
     }
 }

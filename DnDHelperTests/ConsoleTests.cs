@@ -88,4 +88,24 @@ public class Tests
         test.save();
         Assert.That(File.ReadAllText($"../../../../saves/{test.Name}.txt"),Is.EqualTo(test.Name+";"+test.Experience+";"+test.Race+";"+test.Class+";"+test.Alignment1+";"+test.Alignment2+";"+test.Strength+";"+test.Dexterity+";"+test.Constitution+";"+test.Intelligence+";"+test.Wisdom+";"+test.Charisma+";"+test.CurrentHP));
     }
+
+    [TestCase(2,8)]
+    [TestCase(99,0)]
+    public void TestTakeDmg(int dmg,int expectedCurrentHP)
+    {
+        Character test = new Character("test",0,"asd","asd",0,0,10,10,10,10,10,10,-1);
+        test.TakeDmg(dmg);
+        Assert.That(test.CurrentHP,Is.EqualTo(expectedCurrentHP));
+
+    }
+    
+    [TestCase(5,2,7)]
+    [TestCase(5,99,10)]
+    public void TestHeal(int dmg,int heal,int expectedCurrentHP)
+    {
+        Character test = new Character("test",0,"asd","asd",0,0,10,10,10,10,10,10,-1);
+        test.TakeDmg(dmg);
+        test.Heal(heal);
+        Assert.That(test.CurrentHP,Is.EqualTo(expectedCurrentHP));
+    }
 }
