@@ -1,3 +1,25 @@
-﻿// See https://aka.ms/new-console-template for more information
+﻿using DnDHelperLib;
 
+CharacterCreator CC = new CharacterCreator();
 Console.WriteLine("Hello, World!");
+Console.Write("Character name: ");
+CC.SetName(Console.ReadLine());
+Console.Write("Character race: ");
+CC.SetRace(Console.ReadLine());
+Console.Write("Character class: ");
+CC.SetClass(Console.ReadLine());
+Console.Write("Character STR: ");
+CC.SetStat(0,int.Parse(Console.ReadLine()!));
+Console.Write("Character DEX: ");
+CC.SetStat(1,int.Parse(Console.ReadLine()!));
+Console.Write("Character CON: ");
+CC.SetStat(2,int.Parse(Console.ReadLine()!));
+Console.Write("Character INT: ");
+CC.SetStat(3,int.Parse(Console.ReadLine()!));
+Console.Write("Character WIS: ");
+CC.SetStat(4,int.Parse(Console.ReadLine()!));
+Console.Write("Character CHA: ");
+CC.SetStat(5,int.Parse(Console.ReadLine()!));
+Character test = CC.Finalize();
+test.save();
+Console.WriteLine("Character saved!");

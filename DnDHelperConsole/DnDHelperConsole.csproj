@@ -8,4 +8,8 @@
         <RootNamespace>DnDHelper</RootNamespace>
     </PropertyGroup>
 
+    <ItemGroup>
+      <ProjectReference Include="..\DnDHelperLib\DnDHelperLib.csproj" />
+    </ItemGroup>
+
 </Project>
