@@ -11,13 +11,23 @@ using System.Windows.Shapes;
 
 namespace DnDHelperWPF;
 
-/// <summary>
-/// Interaction logic for MainWindow.xaml
-/// </summary>
+
 public partial class MainWindow : Window
 {
     public MainWindow()
     {
         InitializeComponent();
+    }
+    private void CreateButton_Click(object sender, RoutedEventArgs e)
+    {
+        CreateCharacterWindow1 characterWindow = new CreateCharacterWindow1();
+        characterWindow.Show();
+        this.Close();
+    }
+    private void LoadButton_Click(object sender, RoutedEventArgs e)
+    {
+        LoadCharacterWindow characterWindow = new LoadCharacterWindow();
+        characterWindow.Show();
+        this.Close();
     }
 }

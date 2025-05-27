@@ -1,0 +1,179 @@
+﻿<Window x:Class="DnDHelperWPF.CreateCharacterWindow3"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Assign Attributes" 
+        Height="650" Width="350"
+        ResizeMode="NoResize"
+        WindowStartupLocation="CenterScreen"
+        Background="#FF121212"
+        FontFamily="Segoe UI">
+
+    <Grid>
+        <Border BorderBrush="#FF333333" BorderThickness="1" 
+                CornerRadius="12" Background="#FF1E1E1E"
+                Margin="15" Padding="0">
+
+            <StackPanel Margin="20">
+ 
+                <TextBlock Text="ASSIGN ATTRIBUTES" 
+                          HorizontalAlignment="Center"
+                          FontSize="20" 
+                          FontWeight="SemiBold"
+                          Foreground="#FFD4AF37"
+                          Margin="0,0,0,25"
+                          FontFamily="Pericles"/>
+                <Border CornerRadius="4" Background="#FF252525"
+                        Padding="10" Margin="0,0,0,20">
+                    <TextBlock x:Name="PointsDisplay" 
+                        Text="Points to spend: 12" 
+                              HorizontalAlignment="Center"
+                              FontSize="16"
+                              Foreground="White"/>
+                </Border>
+
+                <StackPanel Margin="0,0,0,30">
+                    <!-- STR -->
+                    <Grid Margin="0,0,0,10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="80"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="40"/>
+                            <ColumnDefinition Width="40"/>
+                        </Grid.ColumnDefinitions>
+
+                        <TextBlock Text="STR" Grid.Column="0" VerticalAlignment="Center" FontSize="14" Foreground="White"/>
+
+                        <Border Grid.Column="1" Background="#FF333333" CornerRadius="4" Margin="5,0" Padding="10,5">
+                            <TextBlock x:Name="STRValue" Text="10" HorizontalAlignment="Center" FontSize="14" Foreground="White"/>
+                        </Border>
+
+                        <Button x:Name="btn_DEC_STR" Content="-" Grid.Column="2" Click="DecrementAttribute_Click" Tag="STR"/>
+                        <Button x:Name="btn_INC_STR" Content="+" Grid.Column="3" Click="IncrementAttribute_Click" Tag="STR"/>
+                    </Grid>
+
+                    <!-- DEX -->
+                    <Grid Margin="0,0,0,10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="80"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="40"/>
+                            <ColumnDefinition Width="40"/>
+                        </Grid.ColumnDefinitions>
+
+                        <TextBlock Text="DEX" Grid.Column="0" VerticalAlignment="Center" FontSize="14" Foreground="White"/>
+
+                        <Border Grid.Column="1" Background="#FF333333" CornerRadius="4" Margin="5,0" Padding="10,5">
+                            <TextBlock x:Name="DEXValue" Text="10" HorizontalAlignment="Center" FontSize="14" Foreground="White"/>
+                        </Border>
+
+                        <Button x:Name="btn_DEC_DEX" Content="-" Grid.Column="2" Click="DecrementAttribute_Click" Tag="DEX"/>
+                        <Button x:Name="btn_INC_DEX" Content="+" Grid.Column="3" Click="IncrementAttribute_Click" Tag="DEX"/>
+                    </Grid>
+
+                    <!-- CON -->
+                    <Grid Margin="0,0,0,10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="80"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="40"/>
+                            <ColumnDefinition Width="40"/>
+                        </Grid.ColumnDefinitions>
+
+                        <TextBlock Text="CON" Grid.Column="0" VerticalAlignment="Center" FontSize="14" Foreground="White"/>
+
+                        <Border Grid.Column="1" Background="#FF333333" CornerRadius="4" Margin="5,0" Padding="10,5">
+                            <TextBlock x:Name="CONValue" Text="10" HorizontalAlignment="Center" FontSize="14" Foreground="White"/>
+                        </Border>
+
+                        <Button x:Name="btn_DEC_CON" Content="-" Grid.Column="2" Click="DecrementAttribute_Click" Tag="CON"/>
+                        <Button x:Name="btn_INC_CON" Content="+" Grid.Column="3" Click="IncrementAttribute_Click" Tag="CON"/>
+                    </Grid>
+
+                    <!-- INT -->
+                    <Grid Margin="0,0,0,10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="80"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="40"/>
+                            <ColumnDefinition Width="40"/>
+                        </Grid.ColumnDefinitions>
+
+                        <TextBlock Text="INT" Grid.Column="0" VerticalAlignment="Center" FontSize="14" Foreground="White"/>
+
+                        <Border Grid.Column="1" Background="#FF333333" CornerRadius="4" Margin="5,0" Padding="10,5">
+                            <TextBlock x:Name="INTValue" Text="10" HorizontalAlignment="Center" FontSize="14" Foreground="White"/>
+                        </Border>
+
+                        <Button x:Name="btn_DEC_INT" Content="-" Grid.Column="2" Click="DecrementAttribute_Click" Tag="INT"/>
+                        <Button x:Name="btn_INC_INT" Content="+" Grid.Column="3" Click="IncrementAttribute_Click" Tag="INT"/>
+                    </Grid>
+
+                    <!-- WIS -->
+                    <Grid Margin="0,0,0,10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="80"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="40"/>
+                            <ColumnDefinition Width="40"/>
+                        </Grid.ColumnDefinitions>
+
+                        <TextBlock Text="WIS" Grid.Column="0" VerticalAlignment="Center" FontSize="14" Foreground="White"/>
+
+                        <Border Grid.Column="1" Background="#FF333333" CornerRadius="4" Margin="5,0" Padding="10,5">
+                            <TextBlock x:Name="WISValue" Text="10" HorizontalAlignment="Center" FontSize="14" Foreground="White"/>
+                        </Border>
+
+                        <Button x:Name="btn_DEC_WIS" Content="-" Grid.Column="2" Click="DecrementAttribute_Click" Tag="WIS"/>
+                        <Button x:Name="btn_INC_WIS" Content="+" Grid.Column="3" Click="IncrementAttribute_Click" Tag="WIS"/>
+                    </Grid>
+
+                    <!-- CHA -->
+                    <Grid Margin="0,0,0,20">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="80"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="40"/>
+                            <ColumnDefinition Width="40"/>
+                        </Grid.ColumnDefinitions>
+
+                        <TextBlock Text="CHA" Grid.Column="0" VerticalAlignment="Center" FontSize="14" Foreground="White"/>
+
+                        <Border Grid.Column="1" Background="#FF333333" CornerRadius="4" Margin="5,0" Padding="10,5">
+                            <TextBlock x:Name="CHAValue" Text="10" HorizontalAlignment="Center" FontSize="14" Foreground="White"/>
+                        </Border>
+
+                        <Button x:Name="btn_DEC_CHA" Content="-" Grid.Column="2" Click="DecrementAttribute_Click" Tag="CHA"/>
+                        <Button x:Name="btn_INC_CHA" Content="+" Grid.Column="3" Click="IncrementAttribute_Click" Tag="CHA"/>
+                    </Grid>
+                </StackPanel>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Button Content="BACK"
+                            Grid.Column="0"
+                            Height="45"
+                            Margin="0,0,5,0"
+                            Background="#FF333333"
+                            Foreground="White"
+                            BorderBrush="#FF444444"
+                            FontSize="14"
+                            Click="BackButton_Click"/>
+
+                    <Button Content="FINALIZE"
+                            Grid.Column="1"
+                            Height="45"
+                            Margin="5,0,0,0"
+                            Background="#FFD4AF37"
+                            Foreground="#FF121212"
+                            BorderBrush="#FFE6C875"
+                            FontSize="14"
+                            FontWeight="SemiBold"
+                            Click="NextButton_Click"/>
+                </Grid>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>

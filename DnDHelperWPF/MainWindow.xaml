@@ -1,12 +1,54 @@
 ﻿<Window x:Class="DnDHelperWPF.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:local="clr-namespace:DnDHelperWPF"
-        mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
-    <Grid>
+        Title="DnD Helper" 
+        Height="650" Width="350"
+        ResizeMode="NoResize"
+        WindowStartupLocation="CenterScreen"
+        Background="#FF121212"
+        FontFamily="Segoe UI">
 
+    <Grid>
+        <Border BorderBrush="#FF333333" BorderThickness="1" 
+                CornerRadius="12" Background="#FF1E1E1E"
+                Margin="15" Padding="0">
+            <StackPanel VerticalAlignment="Center" Margin="20">
+                <TextBlock Text="DnD Helper" 
+                          HorizontalAlignment="Center"
+                          FontSize="24" 
+                          FontWeight="SemiBold"
+                          Foreground="#FFD4AF37" 
+                          Margin="0,0,0,25"
+                          FontFamily="Pericles"/>
+                
+
+                    <Image Source="https://cdn.imgchest.com/files/yq9c3mka994.png"
+                          Stretch="Uniform"
+                          HorizontalAlignment="Center"
+                          VerticalAlignment="Center" Height="175" Margin="30"/>
+
+                
+                <StackPanel Margin="0,20,0,0" VerticalAlignment="Bottom">
+                    <Button Content="CREATE" 
+                            Height="50"
+                            Margin="0,0,0,15"
+                            Background="#FF333333"
+                            Foreground="White"
+                            BorderBrush="#FF444444"
+                            FontSize="16"
+                            FontWeight="Medium"
+                            Click="CreateButton_Click"/>
+                    
+                    <Button Content="LOAD" 
+                            Height="50"
+                            Background="#FFD4AF37"
+                            Foreground="#FF121212"
+                            BorderBrush="#FFE6C875"
+                            FontSize="16"
+                            FontWeight="SemiBold"
+                            Click="LoadButton_Click"/>
+                </StackPanel>
+            </StackPanel>
+        </Border>
     </Grid>
 </Window>

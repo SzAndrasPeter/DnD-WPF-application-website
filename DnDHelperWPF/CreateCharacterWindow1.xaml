@@ -1,0 +1,97 @@
+﻿<Window x:Class="DnDHelperWPF.CreateCharacterWindow1"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Create Character" 
+        Height="650" Width="350"
+        ResizeMode="NoResize"
+        WindowStartupLocation="CenterScreen"
+        Background="#FF121212"
+        FontFamily="Segoe UI">
+
+    <Grid>
+        <Border BorderBrush="#FF333333" BorderThickness="1" 
+                CornerRadius="12" Background="#FF1E1E1E"
+                Margin="15" Padding="0">
+
+            <StackPanel Margin="20">
+                <TextBlock Text="CREATE CHARACTER" 
+                          HorizontalAlignment="Center"
+                          FontSize="20" 
+                          FontWeight="SemiBold"
+                          Foreground="#FFD4AF37"
+                          Margin="0,0,0,30"
+                          FontFamily="Pericles"/>
+
+                <Label Foreground="White" FontSize="15">Character name</Label>
+                <TextBox x:Name="CharacterNameInput"
+                        Height="45"
+                        Margin="0,0,0,20"
+                        Background="#FF252525"
+                        Foreground="White"
+                        BorderBrush="#FF444444"
+                        FontSize="14"
+                        VerticalContentAlignment="Center"
+                        Padding="10,0"
+                        
+                        />
+                <Label Foreground="White" FontSize="15">Race</Label>
+                <ComboBox Height="40"
+                          Margin="0,0,0,15"
+                          Background="#FF252525"
+                          Foreground="Black"
+                          BorderBrush="#FF444444"
+                          FontSize="14"
+                          SelectedIndex="0">
+                    <ComboBoxItem Content="Select Race" IsEnabled="False"/>
+                    <ComboBoxItem Content="Human"/>
+                    <ComboBoxItem Content="Elf"/>
+                    <ComboBoxItem Content="Dwarf"/>
+                    <ComboBoxItem Content="Orc"/>
+                    <ComboBoxItem Content="Halfling"/>
+                </ComboBox>
+                <Label Foreground="White" FontSize="15">Class</Label>
+                <ComboBox Height="40"
+                          Margin="0,0,0,25"
+                          Background="#FF252525"
+                          Foreground="Black"
+                          BorderBrush="#FF444444"
+                          FontSize="14"
+                          SelectedIndex="0">
+                    <ComboBoxItem Content="Select Class" IsEnabled="False"/>
+                    <ComboBoxItem Content="Warrior"/>
+                    <ComboBoxItem Content="Mage"/>
+                    <ComboBoxItem Content="Rogue"/>
+                    <ComboBoxItem Content="Cleric"/>
+                    <ComboBoxItem Content="Ranger"/>
+                </ComboBox>
+                <Grid Margin="0,20,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Button Content="BACK"
+                            Grid.Column="0"
+                            Height="45"
+                            Margin="0,0,5,0"
+                            Background="#FF333333"
+                            Foreground="White"
+                            BorderBrush="#FF444444"
+                            FontSize="14"
+                            Click="Back_Button_Click"/>
+
+                    <Button Content="NEXT"
+                            Grid.Column="1"
+                            Height="45"
+                            Margin="5,0,0,0"
+                            Background="#FFD4AF37"
+                            Foreground="#FF121212"
+                            BorderBrush="#FFE6C875"
+                            FontSize="14"
+                            FontWeight="SemiBold"
+                            Click="Next_Button_Click"/>
+                </Grid>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>

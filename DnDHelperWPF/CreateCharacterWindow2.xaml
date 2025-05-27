@@ -1,0 +1,97 @@
+﻿<Window x:Class="DnDHelperWPF.CreateCharacterWindow2"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Select Alignment" 
+        Height="650" Width="350"
+        ResizeMode="NoResize"
+        WindowStartupLocation="CenterScreen"
+        Background="#FF121212"
+        FontFamily="Segoe UI">
+
+    <Grid>
+        <Border BorderBrush="#FF333333" BorderThickness="1" 
+                CornerRadius="12" Background="#FF1E1E1E"
+                Margin="15" Padding="0">
+
+            <StackPanel Margin="20">
+                <TextBlock Text="SELECT ALIGNMENT" 
+                          HorizontalAlignment="Center"
+                          FontSize="20" 
+                          FontWeight="SemiBold"
+                          Foreground="#FFD4AF37"
+                          Margin="0,0,0,30"
+                          FontFamily="Pericles"/>
+
+                <Grid Margin="0,0,0,30">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Button Content="Lawful Good" 
+                            Grid.Row="0" Grid.Column="0"
+                            Margin="3" Height="60"
+                            Click="AlignmentButton_Click"/>
+
+                    <Button Content="Neutral Good" 
+                            Grid.Row="0" Grid.Column="1"
+                            Margin="3" Height="60"
+                            Click="AlignmentButton_Click"/>
+
+                    <Button Content="Chaotic Good" 
+                            Grid.Row="0" Grid.Column="2"
+                            Margin="3" Height="60"
+                            Click="AlignmentButton_Click"/>
+
+                    <Button Content="Lawful Neutral" 
+                            Grid.Row="1" Grid.Column="0"
+                            Margin="3" Height="60"
+                            Click="AlignmentButton_Click"/>
+
+                    <Button Content="True Neutral" 
+                            Grid.Row="1" Grid.Column="1"
+                            Margin="3" Height="60"
+                            Click="AlignmentButton_Click"/>
+
+                    <Button Content="Chaotic Neutral" 
+                            Grid.Row="1" Grid.Column="2"
+                            Margin="3" Height="60"
+                            Click="AlignmentButton_Click"/>
+
+                    <Button Content="Lawful Evil" 
+                            Grid.Row="2" Grid.Column="0"
+                            Margin="3" Height="60"
+                            Click="AlignmentButton_Click"/>
+
+                    <Button Content="Neutral Evil" 
+                            Grid.Row="2" Grid.Column="1"
+                            Margin="3" Height="60"
+                            Click="AlignmentButton_Click"/>
+
+                    <Button Content="Chaotic Evil" 
+                            Grid.Row="2" Grid.Column="2"
+                            Margin="3" Height="60"
+                            Click="AlignmentButton_Click"/>
+                </Grid>
+
+                <Button Content="BACK"
+                            Grid.Column="0"
+                            Width="200"
+                            Height="45"
+                            Margin="0,0,5,0"
+                            Background="#FF333333"
+                            Foreground="White"
+                            BorderBrush="#FF444444"
+                            FontSize="14"
+                            Click="Back_Button_Click"/>
+
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>
