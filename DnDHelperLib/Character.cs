@@ -128,6 +128,6 @@ public class Character
 
     public void addExp(int exp)
     {
-        
+        Experience += exp;
     }
 }

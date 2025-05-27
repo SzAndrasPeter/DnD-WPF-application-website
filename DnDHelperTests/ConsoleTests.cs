@@ -110,6 +110,9 @@ public class Tests
     }
 
     [TestCase(0, 300, 300, 2)]
+    [TestCase(231, 82, 313, 2)]
+    [TestCase(3433, 623, 4056, 4)]
+    [TestCase(300, 600, 900, 3)]
     public void TestExpGain(int baseexp, int gainexp, int expectedexp, int expectedLevel)
     {
         Character test = new Character("test",baseexp,"asd","asd",0,0,10,10,10,10,10,10,-1);
