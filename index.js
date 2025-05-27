@@ -2,6 +2,16 @@ function toggleDarkMode() {
     document.body.classList.toggle("dark");
 }
 
+const scrollTopBtn = document.getElementById("scrollTopBtn");
+
+scrollTopBtn.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+});
+
+window.addEventListener("scroll", () => {
+    scrollTopBtn.style.display = window.scrollY > 300 ? "block" : "none";
+});
+
 function getModif(score) {
     score = parseInt(score);
     if (score <= 1) return -5;
@@ -51,49 +61,30 @@ function getProficiencyBonus(level) {
 function getAlignmentText(alignment1, alignment2) {
     const alignments1 = ["Lawful", "Neutral", "Chaotic"];
     const alignments2 = ["Good", "Neutral", "Evil"];
-
     const a1 = alignments1[alignment1] || "";
     const a2 = alignments2[alignment2] || "";
+    return a1 === "Neutral" && a2 === "Neutral" ? "True Neutral" : `${a1} ${a2}`;
 
-    if (a1 === "Neutral" && a2 === "Neutral") return "True Neutral";
-    return `${a1} ${a2}`;
 }
 
-async function loadCharacters() {
+let allCharacters = [];
+
+function renderCharacters(characters) {
     const container = document.getElementById("characters");
     container.innerHTML = '';
 
-    try {
-        const response = await fetch("saves/index.json");
-        if (!response.ok) throw new Error("No characters found.");
-        
-        const characterLines = await response.json();
-
-
-        for (const line of characterLines) {
-            const parts = line.trim().split(";");
-
+    for (const parts of characters) {
         const [
-            name,
-            experience,
-            race,
-            _class,
-            alignment1,
-            alignment2,
-            strength,
-            dexterity,
-            constitution,
-            intelligence,
-            wisdom,
-            charisma,
-            currentHP
+            name, experience, race, _class, alignment1, alignment2,
+            strength, dexterity, constitution, intelligence, wisdom, charisma, currentHP
         ] = parts;
 
         const level = getLevelFromExperience(experience);
         const conMod = getModif(constitution);
         const maxHP = 10 + conMod + ((level - 1) * (5 + conMod));
         const alignment = getAlignmentText(parseInt(alignment1), parseInt(alignment2));
-        
+        const profBonus = getProficiencyBonus(level);
+
         const card = document.createElement("div");
         card.className = "card";
         card.innerHTML = `
@@ -115,16 +106,65 @@ async function loadCharacters() {
                     <div>WIS: ${wisdom} (${getModif(wisdom)})</div>
                     <div>CHA: ${charisma} (${getModif(charisma)})</div>
                 </div>
-                <div class="proficiency">${getProficiencyBonus(level)}</div>
+                <div class="proficiency">${profBonus}</div>
             </div>
         `;
         container.appendChild(card);
     }
+}
 
+async function loadCharacters() {
+    const container = document.getElementById("characters");
+    container.innerHTML = '';
+
+    try {
+        const response = await fetch("saves/index.json");
+        if (!response.ok) throw new Error("No characters found.");
+
+        const characterLines = await response.json();
+        allCharacters = characterLines.map(line => line.trim().split(";"));
+
+        renderCharacters(allCharacters);
     } catch (err) {
         console.error("Load error:", err);
         container.innerHTML = "<p>Couldn't load characters.</p>";
     }
 }
 
-document.getElementById("Load");
+document.addEventListener("DOMContentLoaded", () => {
+    loadCharacters();
+
+    const sortField = document.getElementById("sortField");
+    if (sortField) {
+        sortField.addEventListener("change", () => {
+            const [field, direction] = sortField.value.split("-");
+            const sorted = [...allCharacters];
+
+            sorted.sort((a, b) => {
+                let aVal, bVal;
+
+                switch (field) {
+                    case "name":  aVal = a[0];  bVal = b[0]; break;
+                    case "race":  aVal = a[2];  bVal = b[2]; break;
+                    case "class": aVal = a[3];  bVal = b[3]; break;
+                    case "hp":
+                        aVal = parseInt(a[12]);
+                        bVal = parseInt(b[12]);
+                        break;
+                    case "level":
+                        aVal = getLevelFromExperience(a[1]);
+                        bVal = getLevelFromExperience(b[1]);
+                        break;
+                }
+
+                if (typeof aVal === "string") {
+                    return direction === "asc" ? aVal.localeCompare(bVal) : bVal.localeCompare(aVal);
+                } else {
+                    return direction === "asc" ? aVal - bVal : bVal - aVal;
+                }
+            });
+
+            renderCharacters(sorted);
+        });
+    }
+});

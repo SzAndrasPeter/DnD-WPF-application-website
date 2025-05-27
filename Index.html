@@ -13,8 +13,25 @@
         <button onclick="toggleDarkMode()">Dark/Light Mode</button>
       </div>
 
+      <button id="scrollTopBtn" title="Vissza a tetejére">↑</button>
+
+      <div class="sort-controls">
+        <h2 for="sortField">Sorting:</h2>
+        <select id="sortField">
+          <option value="name-asc">Name (A-Z)</option>
+          <option value="name-desc">Name (Z-A)</option>
+          <option value="race-asc">Race (A-Z)</option>
+          <option value="race-desc">Race (Z-A)</option>
+          <option value="class-asc">Class (A-Z)</option>
+          <option value="class-desc">Class (Z-A)</option>
+          <option value="hp-asc">HP (Low-High)</option>
+          <option value="hp-desc">HP (High-Low)</option>
+          <option value="level-asc">Level (Low-High)</option>
+          <option value="level-desc">Level (High-Low)</option>
+        </select>
+      </div>
+
       <div class="characters" id="characters">
-        <!-- Ide jönnek a kártyák -->
       </div>
 
     <script src="index.js"></script>
