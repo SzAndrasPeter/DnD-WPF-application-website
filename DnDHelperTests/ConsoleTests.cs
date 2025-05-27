@@ -1,4 +1,6 @@
 using DnDHelperLib;
+using Newtonsoft.Json;
+
 namespace DnDHelperTests;
 
 public class Tests
@@ -86,7 +88,14 @@ public class Tests
     {
         Character test = new Character("test",0,"asd","asd",0,0,10,11,12,13,14,15,-1);
         test.save();
-        Assert.That(File.ReadAllText($"../../../../saves/{test.Name}.txt"),Is.EqualTo(test.Name+";"+test.Experience+";"+test.Race+";"+test.Class+";"+test.Alignment1+";"+test.Alignment2+";"+test.Strength+";"+test.Dexterity+";"+test.Constitution+";"+test.Intelligence+";"+test.Wisdom+";"+test.Charisma+";"+test.CurrentHP));
+        string savePath = "../../../../saves/index.json";
+        string json = File.ReadAllText(savePath);
+        List<string> lines = JsonConvert.DeserializeObject<List<string>>(json);
+        Assert.IsNotNull(lines, "Saved JSON file is empty or malformed");
+        string expectedLine = $"{test.Name};{test.Experience};{test.Race};{test.Class};{test.Alignment1};{test.Alignment2};{test.Strength};{test.Dexterity};{test.Constitution};{test.Intelligence};{test.Wisdom};{test.Charisma};{test.CurrentHP}";
+        string actualLine = lines.FirstOrDefault(line => line.StartsWith(test.Name + ";"));
+        Assert.IsNotNull(actualLine, "Test character not found in saved data");
+        Assert.That(actualLine, Is.EqualTo(expectedLine));
     }
 
     [TestCase(2,8)]

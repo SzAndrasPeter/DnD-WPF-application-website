@@ -1,4 +1,6 @@
-﻿namespace DnDHelperLib;
+﻿using System.Text.Json;
+
+namespace DnDHelperLib;
 
 public class Character
 {
@@ -110,10 +112,23 @@ public class Character
 
     public void save()
     {
-        using (var writer = new StreamWriter($"../../../../saves/{Name}.txt"))
-        {
-            writer.Write(Name+";"+Experience+";"+Race+";"+Class+";"+Alignment1+";"+Alignment2+";"+Strength+";"+Dexterity+";"+Constitution+";"+Intelligence+";"+Wisdom+";"+Charisma+";"+CurrentHP);
-        }
+        string savePath = "../../../../saves/index.json";
+        string json = File.ReadAllText(savePath);
+        List<string> lines = JsonSerializer.Deserialize<List<string>>(json);
+        if (lines == null)
+            lines = new List<string>();
+        
+        string newLine = $"{Name};{Experience};{Race};{Class};{Alignment1};{Alignment2};{Strength};{Dexterity};{Constitution};{Intelligence};{Wisdom};{Charisma};{CurrentHP}";
+        int index = lines.FindIndex(line => line.StartsWith(Name + ";"));
+        
+        if (index >= 0)
+            lines[index] = newLine;
+        else
+            lines.Add(newLine);
+        
+        var options = new JsonSerializerOptions { WriteIndented = true };
+        string updatedJson = JsonSerializer.Serialize(lines, options);
+        File.WriteAllText(savePath, updatedJson);
     }
 
     public void TakeDmg(int dmg)

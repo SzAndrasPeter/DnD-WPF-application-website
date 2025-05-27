@@ -8,17 +8,13 @@ async function loadCharacters() {
 
     try {
         const response = await fetch("saves/index.json");
-        if (!response.ok) throw new Error("Nem sikerült lekérni a fájlneveket.");
-        const fileNames = await response.json();
+        if (!response.ok) throw new Error("No characters found.");
+        
+        const characterLines = await response.json();
 
-        for (const fileName of fileNames) {
-            const res = await fetch(`/saves/${fileName}`);
-            if (!res.ok) {
-                console.warn(`Nem sikerült betölteni a ${fileName} fájlt.`);
-                continue;
-            }
-            const text = await res.text();
-            const parts = text.trim().split(";");
+
+        for (const line of characterLines) {
+            const parts = line.trim().split(";");
 
         const [
             name,
@@ -52,8 +48,8 @@ async function loadCharacters() {
     }
 
     } catch (err) {
-        console.error("Betöltési hiba:", err);
-        container.innerHTML = "<p>Nem sikerült betölteni a karaktereket.</p>";
+        console.error("Load error:", err);
+        container.innerHTML = "<p>Couldn't load characters.</p>";
     }
 }
 
