@@ -2,7 +2,7 @@
     --bg-color: #fdf6e3;
     --text-color: #1a1a1a;
     --nav-bg: #e0d7c2;
-    --button-bg: #d4af37;
+    --button-bg: #fff;
 }
 
   body.dark {
@@ -60,7 +60,7 @@ body {
 }
   
 .navbar button:hover {
-    background-color: #4338ca; /* indigo-700 */
+    background-color: #4338ca;
 }
   
 .navbar button:active {
@@ -75,17 +75,80 @@ body {
 }
   
 .card {
+    position: relative;
     background-color: var(--nav-bg);
     color: var(--text-color);
-    border-radius: 12px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
-    padding: 1rem;
-    width: 220px;
+    font-family: sans-serif;
+    border: 3px solid black;
+    border-radius: 15px;
+    box-shadow: 3px 3px 6px rgba(0, 0, 0, 0.2);
+    padding: 16px 14px 48px;
+    width: 260px;
+    margin: 10px;
     transition: transform 0.2s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
 }
   
 .card:hover {
     transform: scale(1.05);
 }
-  
-  
+
+.card .name {
+    font-size: 22px;
+    font-weight: bold;
+    text-align: center;
+    margin: 0;
+}
+
+.card .line {
+    width: 100%;
+    height: 1px;
+    background-color: #666;
+    margin: 6px 0;
+}
+
+.card .alignment {
+    font-style: italic;
+    font-size: 14px;
+    text-align: center;
+    margin: 4px 0;
+}
+
+.card .stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 24px;
+    row-gap: 6px;
+    width: 100%;
+    margin-top: 6px;
+    padding: 6px 8px;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+.card .stats p {
+    margin: 0;
+    text-align: left;
+    font-family: monospace;
+}
+
+.card .proficiency {
+    position: absolute;
+    bottom: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--button-bg);
+    border: 2px solid #888;
+    border-radius: 999px;
+    width: 48px;
+    height: 30px;
+    font-size: 16px;
+    line-height: 28px;
+    text-align: center;
+    font-weight: bold;
+    color: var(--text-color);
+    box-shadow: 0 0 4px rgba(0,0,0,0.3);
+}
