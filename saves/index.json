@@ -2,5 +2,20 @@
   "Jancsika;0;Human;Rogue;1;1;7;5;8;7;2;2;9",
   "Sanyi;0;Human;Paladin;1;1;18;8;16;8;10;14;13",
   "test;0;asd;asd;0;0;10;11;12;13;14;15;11",
-  "test2;13000;Human;Mage;1;2;5;5;11;5;5;5;15"
+  "test2;13000;Human;Mage;1;2;5;5;11;5;5;5;15",
+  "Aelwyn;5200;Elf;Ranger;1;1;14;18;12;13;15;11;27",
+  "Borak;12000;Dwarf;Cleric;0;2;16;10;18;10;14;8;41",
+  "Lirael;7800;Human;Wizard;2;1;8;14;10;18;12;13;20",
+  "Grug;34000;Half-Orc;Barbarian;2;2;20;14;16;8;10;6;58",
+  "Seraphine;68000;Tiefling;Sorcerer;0;0;10;12;14;17;13;18;73",
+  "Tharn;2200;Gnome;Rogue;1;2;12;20;10;14;10;11;17",
+  "Kara;900;Halfling;Bard;0;1;13;16;11;12;14;16;15",
+  "Elandor;305000;Elf;Paladin;0;0;18;10;17;12;16;14;183",
+  "Mira;14000;Human;Monk;2;1;15;19;14;13;15;10;42",
+  "Drogar;270000;Dragonborn;Fighter;1;2;20;13;19;10;8;12;161",
+  "Nyra;64000;Half-Elf;Druid;2;1;10;14;13;15;20;17;70",
+  "Fenric;48000;Human;Warlock;1;0;12;12;14;18;12;19;58",
+  "Zan;100000;Elf;Wizard;0;0;9;15;10;20;16;13;89",
+  "Korg;265000;Half-Orc;Barbarian;2;2;20;14;18;8;10;6;169",
+  "Selene;355000;Tiefling;Cleric;0;0;12;12;14;16;18;14;181"
 ]
