@@ -3,11 +3,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>CharacterCatalog</title>
     <link rel="stylesheet" href="style.css">
-    <script src="index.js" defer async></script>
 </head>
 <body>
-    
+    <div class="navbar">
+        <h1 id="title">Character Catalog</h1>
+        <button onclick="loadCharacters()" id="Load">Load Characters</button>
+        <button onclick="toggleDarkMode()">Dark/Light Mode</button>
+      </div>
+
+      <div class="characters" id="characters">
+        <!-- Ide jönnek a kártyák -->
+      </div>
+
+    <script src="index.js"></script>
 </body>
 </html>

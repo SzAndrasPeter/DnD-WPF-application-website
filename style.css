@@ -1,0 +1,91 @@
+:root {
+    --bg-color: #fdf6e3;
+    --text-color: #1a1a1a;
+    --nav-bg: #e0d7c2;
+    --button-bg: #d4af37;
+}
+
+  body.dark {
+    --bg-color: #1a1a1a;
+    --text-color: #f0f0f0;
+    --nav-bg: #2b2b2b;
+    --button-bg: #444;
+}
+
+body {
+    margin: 0;
+    font-family: sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: var(--nav-bg);
+    padding: 1rem;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.navbar h1 {
+    margin: 0;
+    font-size: 2rem;
+}
+
+.navbar button {
+    padding: 0.5rem 1rem;
+    background-color: var(--button-bg);
+    border: none;
+    color: white;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+.content {
+    padding: 2rem;
+}
+
+.navbar button {
+    padding: 0.5rem 1rem;
+    background-color: #4f46e5; /* indigo-600 */
+    border: none;
+    color: white;
+    font-weight: bold;
+    border-radius: 6px;
+    cursor: pointer;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    transition: background-color 0.2s ease, transform 0.1s ease;
+}
+  
+.navbar button:hover {
+    background-color: #4338ca; /* indigo-700 */
+}
+  
+.navbar button:active {
+    transform: scale(0.97);
+}
+
+.characters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding: 1rem;
+}
+  
+.card {
+    background-color: var(--nav-bg);
+    color: var(--text-color);
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    padding: 1rem;
+    width: 220px;
+    transition: transform 0.2s;
+}
+  
+.card:hover {
+    transform: scale(1.05);
+}
+  
+  
