@@ -75,6 +75,8 @@ public class WebTests
         var actions = new Actions(_driver);
         actions.MoveToElement(button).Click().Perform();
         
+        Thread.Sleep(250);
+        
         var output = _driver.FindElements(By.CssSelector("div.card")).FirstOrDefault();
         Assert.That(output, Is.Not.Null);
         Assert.Multiple(() =>
