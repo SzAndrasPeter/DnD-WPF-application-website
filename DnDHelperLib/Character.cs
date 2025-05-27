@@ -118,11 +118,11 @@ public class Character
 
     public void TakeDmg(int dmg)
     {
-        
+        CurrentHP=Math.Clamp(CurrentHP-dmg,0,MaxHP);
     }
 
     public void Heal(int heal)
     {
-        
+        CurrentHP=Math.Clamp(CurrentHP+heal,0,MaxHP);
     }
 }
